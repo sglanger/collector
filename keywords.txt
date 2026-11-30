@@ -1,7 +1,6 @@
 # One search query per line. Bluesky search matches whole words, so list variants.
 # Edit this list for your project.
-left
-right
+extremist
 wing
 gun
 democracy
@@ -17,7 +16,7 @@ congress
 immigration
 abortion
 tariffs
-#politics
-#uspolitics
+politics
+uspolitics
 republican
 democrat

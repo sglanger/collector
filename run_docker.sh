@@ -89,7 +89,7 @@ case "$1" in
 		sudo docker run --rm \
   			-e --keep-handles \
 			--env-file .env \
-  			-v "$(pwd)/data:/data" \
+  			-v "$(pwd)/../data:/data" \
 			-v "$(pwd)/keywords.txt:/app/keywords.txt" \
   			$image \
   			--since 2026-11-01 --until 2026-11-07 
