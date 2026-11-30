@@ -36,12 +36,17 @@ class Bsky:
         self.base = PUBLIC
 
     def login(self):
-        h, p = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
+        clean = lambda v: (v or "").strip().strip("\"'").strip()
+        h = clean(os.environ.get("BSKY_HANDLE")).lstrip("@")
+        p = clean(os.environ.get("BSKY_APP_PASSWORD"))
         if not (h and p):
             sys.exit("Got 403 from the public API. Set BSKY_HANDLE and BSKY_APP_PASSWORD to authenticate.")
         r = self.s.post(f"{AUTHED}/com.atproto.server.createSession",
                         json={"identifier": h, "password": p}, timeout=30)
-        r.raise_for_status()
+        if r.status_code != 200:
+            sys.exit(f"Login failed ({r.status_code}) for handle '{h}': {r.text[:300]}\n"
+                     "Check: full handle (name.bsky.social), an APP password (not your account password), "
+                     "and no quotes/spaces in .env.")
         self.s.headers["Authorization"] = "Bearer " + r.json()["accessJwt"]
         self.base = AUTHED
         print("Authenticated.", file=sys.stderr)
@@ -158,5 +163,4 @@ def main():
 
 
 if __name__ == "__main__":
-    print (os.name)
     main()

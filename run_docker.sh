@@ -88,6 +88,7 @@ case "$1" in
 		# the trick is to know the IP before the docker is created, and yes it is a trick
 		sudo docker run --rm \
   			-e --keep-handles \
+			--env-file .env \
   			-v "$(pwd)/data:/data" \
 			-v "$(pwd)/keywords.txt:/app/keywords.txt" \
   			$image \
