@@ -32,6 +32,8 @@ else
         host="172.17.0.1"
 fi
 ROOT=$(pwd)
+yesterday=$(date -d "yesterday" +%Y-%m-%d)
+two_days_ago=$(date -d "2 days ago" +%Y-%m-%d)
 
 image="policollector"
 #instance=$(sudo docker inspect --format '{{ .Author }}' $image)
@@ -92,7 +94,7 @@ case "$1" in
   			-v "$(pwd)/../data:/data" \
 			-v "$(pwd)/keywords.txt:/app/keywords.txt" \
   			$image \
-  			--since 2026-11-01 --until 2026-11-07 
+  			--since $two_days_ago --until $yesterday
 
 		sleep 3
 		$0 status
